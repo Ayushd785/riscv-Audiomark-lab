@@ -211,7 +211,7 @@ th_dot_prod_f32(ee_f32_t *p_a, ee_f32_t *p_b, uint32_t len, ee_f32_t *p_result)
         vl              = __riscv_vsetvl_e32m8(n);
         vfloat32m8_t vx = __riscv_vle32_v_f32m8(x, vl);
         vfloat32m8_t vy = __riscv_vle32_v_f32m8(y, vl);
-        v_sum           = __riscv_vfmacc_vv_f32m8(v_sum, vx, vy, vl);
+        v_sum           = __riscv_vfmacc_vv_f32m8_tu(v_sum, vx, vy, vl);
     }
 
     // Horizontal reduction
@@ -329,12 +329,12 @@ th_cmplx_dot_prod_f32(const ee_f32_t *p_a,
         vfloat32m4_t bi = __riscv_vget_v_f32m4x2_f32m4(vb, 1);
 
         // Real: ar*br + ai*bi
-        sum_r = __riscv_vfmacc_vv_f32m4(sum_r, ar, br, vl);
-        sum_r = __riscv_vfmacc_vv_f32m4(sum_r, ai, bi, vl);
+        sum_r = __riscv_vfmacc_vv_f32m4_tu(sum_r, ar, br, vl);
+        sum_r = __riscv_vfmacc_vv_f32m4_tu(sum_r, ai, bi, vl);
 
         // Imag: ai*br - ar*bi
-        sum_i = __riscv_vfmacc_vv_f32m4(sum_i, ai, br, vl);
-        sum_i = __riscv_vfnmsac_vv_f32m4(sum_i, ar, bi, vl);
+        sum_i = __riscv_vfmacc_vv_f32m4_tu(sum_i, ai, br, vl);
+        sum_i = __riscv_vfnmsac_vv_f32m4_tu(sum_i, ar, bi, vl);
     }
 
     // Reduce
