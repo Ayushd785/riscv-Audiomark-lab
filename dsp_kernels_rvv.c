@@ -41,7 +41,7 @@ float th_dot_prod_f32(const float *srcA, const float *srcB, size_t n) {
     vfloat32m8_t v_b = __riscv_vle32_v_f32m8(srcB, vl);
 
     // Fused Multiply-Add: vsum += v_a * v_b
-    vsum = __riscv_vfmacc_vv_f32m8(vsum, v_a, v_b, vl);
+    vsum = __riscv_vfmacc_vv_f32m8_tu(vsum, v_a, v_b, vl);
   }
 
   // Horizontal Reduction (Squash vector to scalar)
